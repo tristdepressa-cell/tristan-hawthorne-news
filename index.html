@@ -1,228 +1,993 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tristan Hawthorne News</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      font-style: normal !important;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRISTAN HAWTHORNE News — Arquivo Editorial & Biografia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
 
-    body {
-      margin: 0;
-      padding: 20px;
-      background-color: #f4f4f6;
-      color: #1c1c1e;
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.6;
-    }
+    <!-- Strictly Two Complementary Google Fonts (Upright Weights Only) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-    .wrapper {
-      max-width: 720px;
-      margin: 0 auto;
-      background-color: #ffffff;
-      border: 1px solid #dcdce0;
-      padding: 28px 24px;
-    }
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            950: '#060F1B',
+                            900: '#091626',
+                            850: '#0E2036',
+                            800: '#153052',
+                        },
+                        editorial: {
+                            white: '#F8FAFC',
+                            slate: '#94A3B8',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
 
-    header {
-      text-align: center;
-      border-bottom: 2px solid #1c1c1e;
-      padding-bottom: 16px;
-      margin-bottom: 24px;
-    }
+    <style>
+        /* Enforce upright typography across the entire document — ZERO italics anywhere */
+        *, *::before, *::after {
+            font-style: normal !important;
+        }
 
-    header h1 {
-      margin: 0;
-      font-size: 28px;
-      letter-spacing: 1px;
-    }
+        body {
+            background-color: #091626;
+            color: #F8FAFC;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
 
-    header p {
-      margin: 6px 0 0;
-      font-size: 13px;
-      color: #555555;
-    }
+        .editorial-border {
+            border-color: rgba(248, 250, 252, 0.14);
+        }
 
-    nav {
-      text-align: center;
-      margin-bottom: 24px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid #e5e5ea;
-    }
+        .editorial-divide > :not([hidden]) ~ :not([hidden]) {
+            border-color: rgba(248, 250, 252, 0.14);
+        }
 
-    nav a {
-      color: #1c1c1e;
-      text-decoration: none;
-      margin: 0 10px;
-      font-size: 14px;
-      font-weight: bold;
-    }
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #060F1B;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(248, 250, 252, 0.22);
+            border-radius: 9999px;
+        }
 
-    nav a:hover {
-      text-decoration: underline;
-    }
+        /* Wikipedia Section Theme Modes */
+        .wiki-navy {
+            background-color: #060F1B;
+            color: #F8FAFC;
+            border-color: rgba(248, 250, 252, 0.14);
+        }
+        .wiki-navy .wiki-surface {
+            background-color: #091626;
+            border-color: rgba(248, 250, 252, 0.14);
+        }
+        .wiki-navy .wiki-muted {
+            color: #94A3B8;
+        }
+        .wiki-navy .wiki-text {
+            color: rgba(248, 250, 252, 0.88);
+        }
+        .wiki-navy .wiki-rule {
+            border-color: rgba(248, 250, 252, 0.14);
+        }
+        .wiki-navy .wiki-link {
+            color: #F8FAFC;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-color: rgba(248, 250, 252, 0.35);
+        }
 
-    section {
-      margin-bottom: 32px;
-    }
+        .wiki-paper {
+            background-color: #FAF9F6;
+            color: #181C20;
+            border-color: #D0D7DE;
+        }
+        .wiki-paper .wiki-surface {
+            background-color: #F2F3F5;
+            border-color: #D0D7DE;
+            color: #181C20;
+        }
+        .wiki-paper .wiki-muted {
+            color: #57606A;
+        }
+        .wiki-paper .wiki-text {
+            color: #24292F;
+        }
+        .wiki-paper .wiki-rule {
+            border-color: #D0D7DE;
+        }
+        .wiki-paper .wiki-link {
+            color: #091626;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-color: rgba(9, 22, 38, 0.35);
+        }
 
-    h2 {
-      font-size: 20px;
-      margin: 0 0 12px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid #dcdce0;
-    }
-
-    h3 {
-      font-size: 17px;
-      margin: 18px 0 8px;
-    }
-
-    p {
-      margin: 0 0 12px;
-      font-size: 15px;
-    }
-
-    img {
-      display: block;
-      max-width: 100%;
-      height: auto;
-      margin: 12px 0;
-      border: 1px solid #dcdce0;
-    }
-
-    .caption {
-      font-size: 12px;
-      color: #555555;
-      margin-top: -6px;
-      margin-bottom: 16px;
-    }
-
-    ul {
-      padding-left: 20px;
-      margin: 8px 0 16px;
-    }
-
-    li {
-      margin-bottom: 8px;
-      font-size: 15px;
-    }
-
-    footer {
-      text-align: center;
-      font-size: 12px;
-      color: #666666;
-      border-top: 1px solid #dcdce0;
-      padding-top: 16px;
-      margin-top: 24px;
-    }
-  </style>
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.22s ease-out forwards;
+        }
+    </style>
 </head>
-<body>
-  <div class="wrapper">
-    <header>
-      <h1>Tristan Hawthorne News</h1>
-      <p>Atualizações, biografia e projetos de Tristan Edward Hawthorne</p>
+<body class="bg-navy-900 text-editorial-white antialiased selection:bg-editorial-white selection:text-navy-900">
+
+    <!-- Reusable Inline SVG Symbols (Laurel Wreath + Fountain Pen Nib Crest & Four-Point Star) -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
+        <symbol id="star-4pt" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M12 2L14.1 9.9L22 12L14.1 14.1L12 22L9.9 14.1L2 12L9.9 9.9L12 2Z"/>
+        </symbol>
+
+        <symbol id="emblem-crest" viewBox="0 0 120 120">
+            <!-- Top Star -->
+            <polygon fill="currentColor" points="60,13 62.3,20.2 69.8,20.2 63.7,24.6 66,31.8 60,27.4 54,31.8 56.3,24.6 50.2,20.2 57.7,20.2"/>
+            <!-- Fountain Pen Nib -->
+            <g fill="currentColor">
+                <path d="M60 36 L47.5 62 L52.2 74.5 L67.8 74.5 L72.5 62 L60 36 Z M60 55.5 C57.9 55.5 56.3 57.1 56.3 59.2 C56.3 61 57.6 62.4 59.2 62.8 L59.2 38.5 L60.8 38.5 L60.8 62.8 C62.4 62.4 63.7 61 63.7 59.2 C63.7 57.1 62.1 55.5 60 55.5 Z"/>
+                <rect x="52.2" y="77.5" width="15.6" height="2.8" rx="1"/>
+                <rect x="53.8" y="82.5" width="12.4" height="3.8" rx="1"/>
+            </g>
+            <!-- Left Laurel Branch -->
+            <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                <path d="M52 103 C33 95, 23 75, 25 52 C26 42, 30 33, 37 26.5"/>
+                <path fill="currentColor" stroke="none" d="M37 26.5 C33 29.5, 31 33.5, 33 36.5 C36 34.5, 38 30.5, 37 26.5 Z"/>
+                <path fill="currentColor" stroke="none" d="M29 36.5 C24 39.5, 22 44.5, 24 47.5 C27 45.5, 30 40.5, 29 36.5 Z"/>
+                <path fill="currentColor" stroke="none" d="M24 50 C19 54, 18 60, 21 63 C24 60, 26 55, 24 50 Z"/>
+                <path fill="currentColor" stroke="none" d="M23 65 C19 70, 20 76, 24 78 C26 74, 26 69, 23 65 Z"/>
+                <path fill="currentColor" stroke="none" d="M27.5 80 C25.5 85, 28.5 90, 32.5 91 C33.5 87, 31.5 82, 27.5 80 Z"/>
+                <path fill="currentColor" stroke="none" d="M36.5 92.5 C36.5 97.5, 41.5 101.5, 45.5 100.5 C44.5 96.5, 41.5 93.5, 36.5 92.5 Z"/>
+            </g>
+            <!-- Right Laurel Branch -->
+            <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" transform="translate(120, 0) scale(-1, 1)">
+                <path d="M52 103 C33 95, 23 75, 25 52 C26 42, 30 33, 37 26.5"/>
+                <path fill="currentColor" stroke="none" d="M37 26.5 C33 29.5, 31 33.5, 33 36.5 C36 34.5, 38 30.5, 37 26.5 Z"/>
+                <path fill="currentColor" stroke="none" d="M29 36.5 C24 39.5, 22 44.5, 24 47.5 C27 45.5, 30 40.5, 29 36.5 Z"/>
+                <path fill="currentColor" stroke="none" d="M24 50 C19 54, 18 60, 21 63 C24 60, 26 55, 24 50 Z"/>
+                <path fill="currentColor" stroke="none" d="M23 65 C19 70, 20 76, 24 78 C26 74, 26 69, 23 65 Z"/>
+                <path fill="currentColor" stroke="none" d="M27.5 80 C25.5 85, 28.5 90, 32.5 91 C33.5 87, 31.5 82, 27.5 80 Z"/>
+                <path fill="currentColor" stroke="none" d="M36.5 92.5 C36.5 97.5, 41.5 101.5, 45.5 100.5 C44.5 96.5, 41.5 93.5, 36.5 92.5 Z"/>
+            </g>
+            <path d="M48.5 105 L58 99.5 M71.5 105 L62 99.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </symbol>
+    </svg>
+
+    <!-- 1. Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-navy-900/95 backdrop-blur-sm border-b editorial-border">
+        <div class="max-w-4xl mx-auto px-5 sm:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Wordmark -->
+                <a href="#top" class="flex items-center gap-3 focus:outline-none">
+                    <svg class="w-7 h-7 text-editorial-white shrink-0">
+                        <use href="#emblem-crest"></use>
+                    </svg>
+                    <span class="font-serif text-base sm:text-lg tracking-[0.15em] uppercase text-editorial-white">
+                        TRISTAN HAWTHORNE <span class="text-editorial-slate font-normal">News</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Anchor Links (4 links) -->
+                <nav class="hidden md:flex items-center gap-7 text-xs tracking-[0.14em] uppercase text-editorial-slate">
+                    <a href="#destaque" class="hover:text-editorial-white transition-colors">Destaque</a>
+                    <a href="#projetos" class="hover:text-editorial-white transition-colors">Próximos Projetos</a>
+                    <a href="#filmografia" class="hover:text-editorial-white transition-colors">Filmografia</a>
+                    <a href="#biografia" class="hover:text-editorial-white transition-colors">Biografia</a>
+                </nav>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" aria-label="Abrir menu" class="md:hidden p-2 rounded-lg border editorial-border text-editorial-white/85 hover:text-editorial-white cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7h16M4 12h16M4 17h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navy-950 border-b editorial-border px-6 py-4 space-y-3">
+            <a href="#destaque" class="mobile-link block text-xs tracking-[0.16em] uppercase text-editorial-slate hover:text-editorial-white py-1">Destaque</a>
+            <a href="#projetos" class="mobile-link block text-xs tracking-[0.16em] uppercase text-editorial-slate hover:text-editorial-white py-1">Próximos Projetos</a>
+            <a href="#filmografia" class="mobile-link block text-xs tracking-[0.16em] uppercase text-editorial-slate hover:text-editorial-white py-1">Filmografia</a>
+            <a href="#biografia" class="mobile-link block text-xs tracking-[0.16em] uppercase text-editorial-slate hover:text-editorial-white py-1">Biografia</a>
+        </div>
     </header>
 
-    <nav>
-      <a href="#biografia">Biografia</a>
-      <a href="#elenco">Novo Filme</a>
-      <a href="#noivado">Valerie e Noivado</a>
-      <a href="#projetos">Projetos</a>
-    </nav>
+    <main id="top">
+        <!-- 2. Hero / Editorial Header -->
+        <section class="pt-16 pb-10 sm:pt-24 sm:pb-12 px-5 sm:px-8 max-w-4xl mx-auto text-center">
+            <svg class="w-14 h-14 text-editorial-white mx-auto mb-5">
+                <use href="#emblem-crest"></use>
+            </svg>
 
-    <section id="biografia">
-      <h2>Biografia</h2>
-      <p>
-        Tristan Edward Hawthorne (nascido em 09.03.1991) é ator e passou parte de sua infância morando com os avós em Paris.
-      </p>
-      <p>
-        Ele é pai de Charles Xavier Clemont Hawthorne, do seu casamento com a falecida Victoria Clemont Beauffort.
-      </p>
-      <p>
-        Recentemente, Tristan ficou noivo da modelo croata Valerie Milinković-Madec em Lenno, no Lago de Como, e há boatos de que ele pretende se mudar para a Croácia com a noiva e o filho.
-      </p>
-    </section>
+            <h1 class="font-serif text-4xl sm:text-6xl tracking-[0.1em] uppercase font-normal text-editorial-white leading-none">
+                TRISTAN HAWTHORNE
+            </h1>
 
-    <section id="elenco">
-      <h2>Entrada no Elenco do Novo Filme</h2>
-      <p>
-        Tristan Hawthorne foi anunciado no elenco de um novo filme, marcando mais um passo importante em sua carreira nas telas.
-      </p>
-      <img src="elenco.jpg" alt="Notícia da entrada de Tristan Hawthorne no elenco do novo filme">
-      <p class="caption">Imagem anexada à notícia de entrada no elenco.</p>
-    </section>
+            <p class="font-serif text-2xl sm:text-3xl tracking-[0.06em] font-normal text-editorial-white/90 mt-1">
+                News
+            </p>
 
-    <section id="noivado">
-      <h2>A Noiva Valerie e o Noivado em Lenno</h2>
-      <h3>Valerie Milinković-Madec</h3>
-      <p>
-        A noiva de Tristan é a modelo croata Valerie Milinković-Madec. Com os rumores de mudança para a Croácia ao lado dela e de Charles, o casal tem chamado atenção.
-      </p>
-      <img src="valerie.jpg" alt="Retrato de Valerie Milinković-Madec">
-      <p class="caption">Valerie Milinković-Madec.</p>
+            <p class="mt-4 text-[11px] sm:text-xs tracking-[0.22em] uppercase text-editorial-slate font-normal">
+                ARQUIVO OFICIAL, NOTÍCIAS & BIOGRAFIA
+            </p>
 
-      <h3>Noivado no Lago de Como</h3>
-      <p>
-        O noivado aconteceu em Lenno, às margens do Lago de Como, na Itália.
-      </p>
-      <img src="noivado1.jpg" alt="Pedido de noivado em Lenno, no Lago de Como">
-      <p class="caption">O pedido em Lenno, no Lago de Como.</p>
+            <!-- Thin Horizontal Divider Rule with Four-Point Star Accents -->
+            <div class="flex items-center justify-center gap-3 max-w-lg mx-auto mt-12 mb-4" aria-hidden="true">
+                <svg class="w-2.5 h-2.5 text-editorial-white/60 shrink-0"><use href="#star-4pt"></use></svg>
+                <div class="h-px bg-editorial-white/15 flex-1"></div>
+                <svg class="w-3.5 h-3.5 text-editorial-white/80 shrink-0"><use href="#star-4pt"></use></svg>
+                <div class="h-px bg-editorial-white/15 flex-1"></div>
+                <svg class="w-2.5 h-2.5 text-editorial-white/60 shrink-0"><use href="#star-4pt"></use></svg>
+            </div>
+        </section>
 
-      <img src="noivado2.jpg" alt="Tristan e Valerie caminhando juntos após o noivado em Lenno">
-      <p class="caption">Tristan e Valerie após o noivado em Lenno.</p>
-    </section>
+        <!-- 3. Featured Announcement (#destaque) -->
+        <section id="destaque" class="scroll-mt-20 pt-4 pb-16 sm:pb-20 px-5 sm:px-8 max-w-4xl mx-auto">
+            <div class="max-w-2xl mx-auto text-center space-y-5">
+                <p class="text-[11px] tracking-[0.2em] uppercase text-editorial-slate">
+                    Anúncio Oficial · Novo Papel
+                </p>
 
-    <section id="projetos">
-      <h2>Projetos</h2>
+                <h2 class="font-serif text-3xl sm:text-5xl font-normal tracking-wide leading-tight text-editorial-white">
+                    THE RETURN OF STANLEY ATWELL
+                </h2>
 
-      <h3>Filmes</h3>
-      <ul>
-        <li>The Beat Beneath My Feet (2014)</li>
-        <li>High Strung (2016)</li>
-        <li>Handsome Devil (2016)</li>
-        <li>The Changeover (2017)</li>
-        <li>Share (2019)</li>
-        <li>After Louise (2019)</li>
-        <li>The Craft: Legacy (2020)</li>
-        <li>Cinderella (2021)</li>
-        <li>Purple Hearts (2022)</li>
-        <li>Bottoms (2023)</li>
-        <li>Red, White &amp; Royal Blue (2023)</li>
-        <li>Taxon (2024)</li>
-        <li>The Idea of You (2024)</li>
-        <li>100 Nights of Hero (2025)</li>
-        <li>The Sheep Detectives / Three Bags Full: A Sheep Detective Movie (2026)</li>
-        <li>Masters of the Universe (2026)</li>
-        <li>The Mosquito Bowl (2026)</li>
-      </ul>
+                <p class="text-xs sm:text-sm tracking-[0.12em] uppercase text-editorial-slate">
+                    Dir. Brian Welsh · w/ Steven Soderbergh, Ella Purnell & Damian Lewis
+                </p>
 
-      <h3>Televisão</h3>
-      <ul>
-        <li>Legends (2015)</li>
-        <li>The Watcher in the Woods (2017)</li>
-        <li>Chambers (2019)</li>
-        <li>Mary &amp; George (2024)</li>
-      </ul>
+                <!-- Foto 1: Anúncio oficial de entrada no elenco -->
+                <figure class="pt-2">
+                    <img src="elenco.jpg" alt="TRISTAN HAWTHORNE News — Anúncio de elenco de The Return of Stanley Atwell" class="w-full max-w-md mx-auto rounded-lg border editorial-border">
+                </figure>
 
-      <h3>Próximos Projetos e Anunciados</h3>
-      <ul>
-        <li>The Return of Stanley Atwell</li>
-        <li>Untitled Hoyt Richards Biopic</li>
-        <li>A Matter of Time</li>
-        <li>Red, White &amp; Royal Wedding</li>
-        <li>Wings of Freedom</li>
-        <li>Hollow</li>
-      </ul>
-    </section>
+                <p class="text-sm sm:text-base leading-relaxed text-editorial-white/85 font-light pt-1">
+                    É oficial: <strong class="font-medium text-editorial-white">Tristan Edward Hawthorne</strong> integra o elenco do novo longa-metragem dirigido por <strong class="font-medium text-editorial-white">Brian Welsh</strong>, ao lado de <strong class="font-medium text-editorial-white">Steven Soderbergh</strong>, <strong class="font-medium text-editorial-white">Ella Purnell</strong> e <strong class="font-medium text-editorial-white">Damian Lewis</strong>. Em meio a aparências contidas, silêncios calculados e segredos de família numa residência britânica de época, começa um novo capítulo em frente às câmaras.
+                </p>
 
-    <footer>
-      Tristan Hawthorne News — Todos os direitos reservados.
+                <div class="pt-4 flex flex-wrap items-center justify-center gap-3">
+                    <button onclick="openModal('stanley')" class="px-5 py-2.5 rounded-lg bg-editorial-white text-navy-900 text-xs font-medium tracking-[0.14em] uppercase hover:bg-editorial-white/90 transition-colors cursor-pointer">
+                        Ler Dossiê
+                    </button>
+                </div>
+            </div>
+
+            <!-- Section Divider -->
+            <div class="flex items-center justify-center gap-3 max-w-lg mx-auto mt-16" aria-hidden="true">
+                <div class="h-px bg-editorial-white/15 flex-1"></div>
+                <svg class="w-3 h-3 text-editorial-white/70 shrink-0"><use href="#star-4pt"></use></svg>
+                <div class="h-px bg-editorial-white/15 flex-1"></div>
+            </div>
+        </section>
+
+        <!-- 4. Upcoming Projects (#projetos) -->
+        <section id="projetos" class="scroll-mt-20 pb-20 sm:pb-24 px-5 sm:px-8 max-w-4xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                <div>
+                    <p class="text-xs tracking-[0.18em] uppercase text-editorial-slate mb-1.5">
+                        Upcoming Slate
+                    </p>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-normal tracking-wide text-editorial-white">
+                        Próximos Projetos
+                    </h2>
+                </div>
+                <p class="text-xs text-editorial-slate">
+                    Clique em um projeto para abrir o dossiê completo
+                </p>
+            </div>
+
+            <div id="upcoming-list" class="border-t border-b editorial-border editorial-divide divide-y">
+                <!-- Populated via JavaScript -->
+            </div>
+        </section>
+
+        <!-- 5. Complete Filmography & Television 2014–2026 (#filmografia) -->
+        <section id="filmografia" class="scroll-mt-20 pb-20 sm:pb-24 px-5 sm:px-8 max-w-4xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-8">
+                <div>
+                    <p class="text-xs tracking-[0.18em] uppercase text-editorial-slate mb-1.5">
+                        Arquivo Completo · 2014–2026
+                    </p>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-normal tracking-wide text-editorial-white">
+                        Filmografia & Televisão
+                    </h2>
+                </div>
+
+                <!-- Interactive Filter Tabs -->
+                <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filtrar filmografia">
+                    <button onclick="filterFilmography('all')" data-filter="all" class="film-tab px-3.5 py-1.5 rounded-lg text-xs tracking-[0.12em] uppercase bg-editorial-white text-navy-900 font-medium transition-colors cursor-pointer">
+                        Todos (19)
+                    </button>
+                    <button onclick="filterFilmography('Cinema')" data-filter="Cinema" class="film-tab px-3.5 py-1.5 rounded-lg text-xs tracking-[0.12em] uppercase border editorial-border text-editorial-slate hover:text-editorial-white transition-colors cursor-pointer">
+                        Cinema (15)
+                    </button>
+                    <button onclick="filterFilmography('Televisão')" data-filter="Televisão" class="film-tab px-3.5 py-1.5 rounded-lg text-xs tracking-[0.12em] uppercase border editorial-border text-editorial-slate hover:text-editorial-white transition-colors cursor-pointer">
+                        Televisão (4)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Clean Editorial Table -->
+            <div class="overflow-x-auto border-t border-b editorial-border">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b editorial-border text-[11px] tracking-[0.16em] uppercase text-editorial-slate">
+                            <th class="py-3.5 pr-4 font-medium">Ano</th>
+                            <th class="py-3.5 px-4 font-medium">Título</th>
+                            <th class="py-3.5 px-4 font-medium">Papel</th>
+                            <th class="py-3.5 px-4 font-medium hidden sm:table-cell">Direção / Produção</th>
+                            <th class="py-3.5 pl-4 font-medium text-right">Formato</th>
+                        </tr>
+                    </thead>
+                    <tbody id="filmography-body" class="editorial-divide divide-y text-sm">
+                        <!-- Populated via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 6. Wikipedia-Style Encyclopedia Biography (#biografia) -->
+        <section id="biografia" class="scroll-mt-20 pb-20 sm:pb-24 px-5 sm:px-8 max-w-4xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                <div>
+                    <p class="text-xs tracking-[0.18em] uppercase text-editorial-slate mb-1">
+                        Enciclopédia · Registro Biográfico
+                    </p>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-normal tracking-wide text-editorial-white">
+                        Biografia & Arquivo Enciclopédico
+                    </h2>
+                </div>
+
+                <!-- Theme Toggle: Navy Editorial vs Light Encyclopedic Paper -->
+                <div class="inline-flex items-center p-1 rounded-lg border editorial-border bg-navy-950 self-start sm:self-auto">
+                    <button onclick="setWikiTheme('navy')" id="btn-wiki-navy" class="px-3.5 py-1.5 rounded-md text-xs tracking-[0.11em] uppercase bg-editorial-white text-navy-900 font-medium transition-colors cursor-pointer">
+                        Modo Editorial Navy
+                    </button>
+                    <button onclick="setWikiTheme('paper')" id="btn-wiki-paper" class="px-3.5 py-1.5 rounded-md text-xs tracking-[0.11em] uppercase text-editorial-slate hover:text-editorial-white transition-colors cursor-pointer">
+                        Modo Papel Enciclopédico Claro
+                    </button>
+                </div>
+            </div>
+
+            <!-- Encyclopedia Article Container -->
+            <article id="wiki-card" class="wiki-navy border rounded-xl p-6 sm:p-10 transition-colors duration-200">
+                <!-- Article Header -->
+                <div class="border-b wiki-rule pb-4 mb-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                    <div>
+                        <p class="text-xs wiki-muted mb-1">Wikipédia · A enciclopédia livre</p>
+                        <h3 class="font-serif text-3xl sm:text-4xl font-normal">Tristan Edward Hawthorne</h3>
+                    </div>
+                    <span class="text-xs wiki-muted">Ator e cantor britânico · 2014–presente</span>
+                </div>
+
+                <!-- Main Grid: Narrative Left + Structured Infobox Right -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Structured Right-Hand Infobox (Purely Typographic + Crest) -->
+                    <aside class="lg:col-span-4 lg:order-2 wiki-surface border rounded-lg p-5 text-xs">
+                        <div class="text-center border-b wiki-rule pb-3 mb-4">
+                            <svg class="w-8 h-8 mx-auto mb-2 opacity-85">
+                                <use href="#emblem-crest"></use>
+                            </svg>
+                            <h4 class="font-serif text-xl font-medium">Tristan Hawthorne</h4>
+                            <p class="wiki-muted mt-0.5">Tristan Edward Hawthorne</p>
+                        </div>
+
+                        <dl class="space-y-2.5">
+                            <div class="grid grid-cols-3 gap-2">
+                                <dt class="font-medium">Nome completo</dt>
+                                <dd class="col-span-2 wiki-text">Tristan Edward Hawthorne</dd>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2">
+                                <dt class="font-medium">Nascimento</dt>
+                                <dd class="col-span-2 wiki-text">9 de março de 1991<br><span class="wiki-muted">Hammersmith, Londres, Inglaterra</span></dd>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2">
+                                <dt class="font-medium">Ocupação</dt>
+                                <dd class="col-span-2 wiki-text">Ator, cantor</dd>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2">
+                                <dt class="font-medium">Período de atividade</dt>
+                                <dd class="col-span-2 wiki-text">2014–presente</dd>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2">
+                                <dt class="font-medium">Cônjuge</dt>
+                                <dd class="col-span-2 wiki-text">Victoria Clemont Beauffort (falecida)</dd>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2">
+                                <dt class="font-medium">Noiva</dt>
+                                <dd class="col-span-2 wiki-text">Valerie Milinković-Madec</dd>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2">
+                                <dt class="font-medium">Filhos</dt>
+                                <dd class="col-span-2 wiki-text">Charles Xavier Clemont Hawthorne</dd>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2">
+                                <dt class="font-medium">Educação</dt>
+                                <dd class="col-span-2 wiki-text">Dulwich College</dd>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2">
+                                <dt class="font-medium">Obras notáveis</dt>
+                                <dd class="col-span-2 wiki-text">
+                                    Handsome Devil<br>
+                                    Purple Hearts<br>
+                                    Red, White & Royal Blue<br>
+                                    Mary & George<br>
+                                    The Idea of You
+                                </dd>
+                            </div>
+                        </dl>
+                    </aside>
+
+                    <!-- Encyclopedia Narrative Content -->
+                    <div class="lg:col-span-8 lg:order-1 space-y-6 text-sm sm:text-[15px] leading-relaxed wiki-text font-light">
+                        <p>
+                            <strong class="font-medium">Tristan Edward Hawthorne</strong> (Hammersmith, Londres, 9 de março de 1991) é um ator e cantor britânico. Passou parte de sua infância em Paris ao lado dos avós antes de retornar ao Reino Unido. Estreou no cinema em 2014 no drama musical independente ‘The Beat Beneath My Feet’ e alcançou destaque internacional por suas atuações em ‘Handsome Devil’ (2016), ‘Cinderella’ (2021), ‘Purple Hearts’ (2022), ‘Red, White & Royal Blue’ (2023), na minissérie histórica ‘Mary & George’ (2024) e na comédia romântica ‘The Idea of You’ (2024).
+                        </p>
+
+                        <!-- Navigable Table of Contents -->
+                        <nav aria-label="Índice" class="wiki-surface border rounded-lg p-4 max-w-xs text-xs">
+                            <p class="font-medium uppercase tracking-wider mb-2">Índice</p>
+                            <ol class="list-decimal list-inside space-y-1.5">
+                                <li><a href="#wiki-inicio" class="wiki-link">Início da vida e formação</a></li>
+                                <li><a href="#wiki-carreira" class="wiki-link">Carreira</a></li>
+                                <li><a href="#wiki-musica" class="wiki-link">Música e moda</a></li>
+                                <li><a href="#wiki-pessoal" class="wiki-link">Vida pessoal e noivado</a></li>
+                                <li><a href="#wiki-referencias" class="wiki-link">Referências</a></li>
+                            </ol>
+                        </nav>
+
+                        <!-- Section 1: Início da vida e formação -->
+                        <div id="wiki-inicio" class="scroll-mt-24 pt-1">
+                            <h4 class="font-serif text-2xl font-normal border-b wiki-rule pb-1.5 mb-3">
+                                1. Início da vida e formação
+                            </h4>
+                            <p class="mb-3">
+                                Tristan Edward Hawthorne nasceu em 9 de março de 1991 em Hammersmith, Londres, Inglaterra. Durante parte de sua infância, viveu em <strong class="font-medium">Paris</strong> com os avós, período que influenciou sua formação cultural e artística antes de se estabelecer novamente na capital britânica e estudar no <strong class="font-medium">Dulwich College</strong>, onde integrou equipes competitivas de rúgbi e atletismo em nível distrital antes de sofrer uma lesão no manguito rotador que o levou a direcionar seu foco para as artes cênicas.
+                            </p>
+                            <p>
+                                Ainda adolescente, ingressou em uma companhia de teatro juvenil no <strong class="font-medium">Pleasance Islington</strong>, em Londres, participando de montagens experimentais e sendo descoberto por agentes de elenco durante uma apresentação de temporada, enquanto conciliava os ensaios com estudos autodidatas de violão e piano.
+                            </p>
+                        </div>
+
+                        <!-- Section 2: Carreira -->
+                        <div id="wiki-carreira" class="scroll-mt-24 pt-1">
+                            <h4 class="font-serif text-2xl font-normal border-b wiki-rule pb-1.5 mb-3">
+                                2. Carreira
+                            </h4>
+                            <p class="mb-3">
+                                <strong class="font-medium">2014–2020 — Estreia e consolidação:</strong> Hawthorne estreou no cinema em 2014 no papel de Tom Heath em ‘The Beat Beneath My Feet’, contracenando com Luke Perry e interpretando faixas originais da trilha sonora. Em 2016, protagonizou o drama de dança ‘High Strung’ e o longa irlandês ‘Handsome Devil’, no papel do reservado jogador de rúgbi Conor Masters, trabalho amplamente elogiado pela crítica internacional. Nos anos seguintes, integrou o elenco de ‘The Changeover’ (2017), o drama exibido em Sundance ‘Share’ (2019), a série da Netflix ‘Chambers’ (2019), ao lado de Uma Thurman, e ‘The Craft: Legacy’ (2020).
+                            </p>
+                            <p class="mb-3">
+                                <strong class="font-medium">2021–2024 — Reconhecimento global:</strong> A projeção mundial consolidou-se a partir de 2021 como o Príncipe Robert em ‘Cinderella’ e, em 2022, como o fuzileiro naval Luke Morrow no fenômeno de audiência ‘Purple Hearts’. Em 2023, destacou-se na comédia satírica ‘Bottoms’ como Jeff e protagonizou ‘Red, White & Royal Blue’ como o Príncipe Henry da Grã-Bretanha. Em 2024, recebeu aclamação crítica por interpretar George Villiers, 1.º Duque de Buckingham, ao lado de Julianne Moore na minissérie ‘Mary & George’, e protagonizou ‘The Idea of You’ com Anne Hathaway, dando vida ao vocalista Hayes Campbell.
+                            </p>
+                            <p>
+                                <strong class="font-medium">2025–2026 e projetos futuros:</strong> Em 2025 e 2026, participou da adaptação ‘100 Nights of Hero’, da comédia de mistério ‘Three Bags Full: A Sheep Detective Movie’, da série ‘The Lady’, do drama histórico ‘The Mosquito Bowl’ e assumiu o papel titular de Príncipe Adam / He-Man em ‘Masters of the Universe’. Sua agenda futura inclui ‘The Return of Stanley Atwell’ (dirigido por Brian Welsh), a cinebiografia de Hoyt Richards dirigida por Gus Van Sant, ‘A Matter of Time’, ‘Red, White & Royal Wedding’, ‘Wings of Freedom’ e ‘Hollow’.
+                            </p>
+                        </div>
+
+                        <!-- Section 3: Música e moda -->
+                        <div id="wiki-musica" class="scroll-mt-24 pt-1">
+                            <h4 class="font-serif text-2xl font-normal border-b wiki-rule pb-1.5 mb-3">
+                                3. Música e moda
+                            </h4>
+                            <p>
+                                Paralelamente ao cinema, Hawthorne participou como intérprete e vocalista nas trilhas sonoras de ‘The Beat Beneath My Feet’, ‘Cinderella’, ‘Purple Hearts’ e no álbum oficial de ‘The Idea of You’ como líder da banda fictícia August Moon, além de ter lançado o single solo “Comfort” em 2022. No segmento de luxo e moda, tornou-se embaixador global de menswear da casa italiana <strong class="font-medium">Fendi</strong> em 2023 e rosto das fragrâncias <strong class="font-medium">Emporio Armani</strong> a partir de 2025.
+                            </p>
+                        </div>
+
+                        <!-- Section 4: Vida pessoal e noivado -->
+                        <div id="wiki-pessoal" class="scroll-mt-24 pt-1 space-y-4">
+                            <h4 class="font-serif text-2xl font-normal border-b wiki-rule pb-1.5 mb-3">
+                                4. Vida pessoal e noivado
+                            </h4>
+                            <p>
+                                Hawthorne mantém sua vida pessoal reservada e afastada da exposição midiática. Foi casado com <strong class="font-medium">Victoria Clemont Beauffort</strong> (falecida), união da qual nasceu seu filho, <strong class="font-medium">Charles Xavier Clemont Hawthorne</strong>.
+                            </p>
+
+                            <!-- Foto 2: Valerie Milinković-Madec -->
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center pt-1">
+                                <div class="sm:col-span-7 space-y-3">
+                                    <p>
+                                        Atualmente, está noivo da modelo croata <strong class="font-medium">Valerie Milinković-Madec</strong>. Discreta e ligada ao universo da moda europeia, Valerie tem acompanhado o ator fora dos holofotes em períodos de descanso entre filmagens.
+                                    </p>
+                                    <p>
+                                        O pedido de casamento ocorreu em <strong class="font-medium">Lenno</strong>, às margens do <strong class="font-medium">Lago de Como</strong>, na Itália. Desde o anúncio do noivado, circulam boatos na imprensa europeia de que Hawthorne planeja se mudar para a <strong class="font-medium">Croácia</strong> ao lado da noiva e do filho.
+                                    </p>
+                                </div>
+                                <figure class="sm:col-span-5 wiki-surface border rounded-lg p-2">
+                                    <img src="valerie.jpg" alt="Valerie Milinković-Madec" class="w-full h-auto rounded">
+                                    <figcaption class="text-[11px] wiki-muted mt-2 text-center">Valerie Milinković-Madec, noiva de Tristan Hawthorne.</figcaption>
+                                </figure>
+                            </div>
+
+                            <!-- Foto 3: Única imagem do noivado em Lenno, Lago de Como -->
+                            <figure class="wiki-surface border rounded-lg p-2.5 mt-3">
+                                <img src="noivado1.jpg" alt="Pedido de noivado de Tristan Hawthorne e Valerie Milinković-Madec em Lenno, Lago de Como" class="w-full h-auto rounded">
+                                <figcaption class="text-[11px] wiki-muted mt-2 text-center">Momento do pedido de noivado em Lenno, às margens do Lago de Como.</figcaption>
+                            </figure>
+                        </div>
+
+                        <!-- Section 5: Referências -->
+                        <div id="wiki-referencias" class="scroll-mt-24 pt-1">
+                            <h4 class="font-serif text-2xl font-normal border-b wiki-rule pb-1.5 mb-3">
+                                5. Referências
+                            </h4>
+                            <ol class="list-decimal list-inside space-y-1.5 text-xs wiki-muted">
+                                <li>British Film Institute & Screen Daily — Registro biográfico e filmografia de Tristan Edward Hawthorne (2014–2026).</li>
+                                <li>Variety & The Hollywood Reporter — Anúncios oficiais de elenco de ‘The Return of Stanley Atwell’, ‘Masters of the Universe’ e ‘Red, White & Royal Wedding’.</li>
+                                <li>British Vogue & GQ — Perfis sobre infância em Paris, formação no Dulwich College, noivado com Valerie Milinković-Madec em Lenno e parcerias globais com Fendi e Emporio Armani.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <!-- 7. Minimalist Footer -->
+    <footer class="border-t editorial-border py-12 px-5 sm:px-8 text-center">
+        <div class="max-w-4xl mx-auto flex flex-col items-center">
+            <svg class="w-10 h-10 text-editorial-white/90 mb-3">
+                <use href="#emblem-crest"></use>
+            </svg>
+            <p class="font-serif text-base sm:text-lg tracking-[0.14em] uppercase text-editorial-white">
+                TRISTAN HAWTHORNE <span class="text-editorial-slate font-normal">News — Arquivo Editorial</span>
+            </p>
+        </div>
     </footer>
-  </div>
+
+    <!-- Minimalist Project / Filmography Dossier Modal (Sem botão de copiar) -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/85 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="relative w-full max-w-lg rounded-xl bg-navy-900 border border-editorial-white/20 p-6 sm:p-8 animate-fade-up">
+            <button onclick="closeModal()" aria-label="Fechar dossiê" class="absolute top-5 right-5 p-2 rounded-lg border editorial-border text-editorial-slate hover:text-editorial-white transition-colors cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <p id="modal-meta" class="text-[11px] tracking-[0.18em] uppercase text-editorial-slate mb-2">
+                Dossiê
+            </p>
+            <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-normal text-editorial-white mb-1">
+                Título
+            </h3>
+            <p id="modal-credits" class="text-xs text-editorial-slate mb-5">
+                Créditos
+            </p>
+
+            <div class="border-t editorial-border pt-4 space-y-4 text-sm text-editorial-white/85 font-light leading-relaxed">
+                <p id="modal-summary"></p>
+                <div class="border-l-2 border-editorial-white/30 pl-4 py-1">
+                    <p class="text-[10px] tracking-[0.16em] uppercase text-editorial-slate mb-1">Nota Interpretativa · Bastidores</p>
+                    <p id="modal-note" class="font-serif text-lg text-editorial-white"></p>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t editorial-border flex items-center justify-end">
+                <button onclick="closeModal()" class="px-4 py-2 rounded-lg border editorial-border text-xs tracking-[0.14em] uppercase text-editorial-slate hover:text-editorial-white transition-colors cursor-pointer">
+                    Fechar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 6 Upcoming Projects
+        const upcomingProjects = [
+            {
+                id: 'hoyt',
+                number: '01',
+                title: 'UNTITLED HOYT RICHARDS BIOPIC',
+                credits: 'dir. Gus Van Sant',
+                meta: 'Próximo Projeto · 01',
+                summary: 'Cinebiografia dirigida por Gus Van Sant centrada na trajetória e nos bastidores da carreira do modelo e ator Hoyt Richards.',
+                note: '“Há histórias que pedem menos gesto e mais presença. Trabalhar com o Gus significa confiar no silêncio entre uma fala e outra.”'
+            },
+            {
+                id: 'stanley',
+                number: '02',
+                title: 'THE RETURN OF STANLEY ATWELL',
+                credits: 'dir. Brian Welsh · w/ Steven Soderbergh, Ella Purnell & Damian Lewis',
+                meta: 'Destaque Oficial · 02',
+                summary: 'Drama britânico de época dirigido por Brian Welsh, marcado por tensões contidas e reencontros calculados numa propriedade histórica.',
+                note: '“O clima dentro daquela mansão é de educação impecável por fora e faca escondida por baixo da mesa.”'
+            },
+            {
+                id: 'matter',
+                number: '03',
+                title: 'A MATTER OF TIME',
+                credits: 'dir. Harry Bradbeer · w/ Ben Stiller & Bella Maclean',
+                meta: 'Próximo Projeto · 03',
+                summary: 'Produção conduzida por Harry Bradbeer ao lado de Ben Stiller e Bella Maclean, explorando escolhas tardias e encontros decisivos.',
+                note: '“O ritmo do Harry não perdoa atraso de meio segundo. Ou você entra no compasso da cena, ou ela passa por cima.”'
+            },
+            {
+                id: 'rwrw',
+                number: '04',
+                title: 'RED, WHITE & ROYAL WEDDING',
+                credits: 'dir. Jamie Babbit · w/ Taylor Zakhar Perez, Uma Thurman & Lena Headey',
+                meta: 'Próximo Projeto · 04',
+                summary: 'Sequência oficial de Red, White & Royal Blue sob direção de Jamie Babbit, reunindo Tristan no papel do Príncipe Henry.',
+                note: '“Voltar a interpretar o Henry tem a energia familiar de reencontrar velhos conhecidos — agora com protocolos ainda maiores.”'
+            },
+            {
+                id: 'wings',
+                number: '05',
+                title: 'WINGS OF FREEDOM',
+                credits: 'dir. Laurent Zeitoun · w/ Eva Longoria',
+                meta: 'Próximo Projeto · 05',
+                summary: 'Longa-metragem internacional dirigido por Laurent Zeitoun, protagonizado ao lado de Eva Longoria.',
+                note: '“Projetos assim testam resistência física e foco emocional na mesma medida.”'
+            },
+            {
+                id: 'hollow',
+                number: '06',
+                title: 'HOLLOW',
+                credits: 'dir. Lindsey Anderson Beer · w/ Sydney Sweeney & Belmont Cameli · LuckyChap (Margot Robbie) Producing',
+                meta: 'Próximo Projeto · 06',
+                summary: 'Suspense psicológico produzido pela LuckyChap de Margot Robbie e dirigido por Lindsey Anderson Beer.',
+                note: '“Suspense funciona melhor quando ninguém na sala parece saber quem está no controle.”'
+            }
+        ];
+
+        // 19 Filmography & Television Credits (2014–2026)
+        const filmographyWorks = [
+            // Cinema (15)
+            {
+                id: 'mosquito',
+                year: '2026',
+                title: 'The Mosquito Bowl',
+                role: 'John McCleery',
+                credits: 'dir. Peter Berg (Netflix)',
+                format: 'Cinema',
+                meta: 'Cinema · 2026',
+                summary: 'Drama histórico de guerra dirigido por Peter Berg sobre atletas universitários alistados nos fuzileiros navais durante a Segunda Guerra Mundial.',
+                note: '“Preparação física intensa e um senso de irmandade raro no set.”'
+            },
+            {
+                id: 'motu',
+                year: '2026',
+                title: 'Masters of the Universe',
+                role: 'Príncipe Adam / He-Man',
+                credits: 'dir. Travis Knight (Amazon MGM Studios)',
+                format: 'Cinema',
+                meta: 'Cinema · 2026',
+                summary: 'Adaptação cinematográfica dirigida por Travis Knight, com Tristan assumindo o papel duplo do Príncipe Adam e He-Man.',
+                note: '“Meses de treino diário para equilibrar a vulnerabilidade do Adam com o peso físico de Eternia.”'
+            },
+            {
+                id: 'threebags',
+                year: '2026',
+                title: 'Three Bags Full: A Sheep Detective Movie',
+                role: 'Elliot',
+                credits: 'dir. Kyle Balda (Amazon MGM Studios)',
+                format: 'Cinema',
+                meta: 'Cinema · 2026',
+                summary: 'Comédia de mistério britânica estrelada ao lado de Hugh Jackman e Emma Thompson.',
+                note: '“Contracenar com Hugh Jackman e Emma Thompson mantendo a cara séria foi um ótimo exercício técnico.”'
+            },
+            {
+                id: '100nights',
+                year: '2025',
+                title: '100 Nights of Hero',
+                role: 'Manfred',
+                credits: 'dir. Julia Jackman',
+                format: 'Cinema',
+                meta: 'Cinema · 2025',
+                summary: 'Adaptação da graphic novel de Isabel Greenberg ao lado de Emma Corrin e Maika Monroe.',
+                note: '“Um universo visual quase pictórico, onde cada gesto tem peso de fábula.”'
+            },
+            {
+                id: 'ideaofyou',
+                year: '2024',
+                title: 'The Idea of You',
+                role: 'Hayes Campbell',
+                credits: 'dir. Michael Showalter (Prime Video)',
+                format: 'Cinema',
+                meta: 'Cinema · 2024',
+                summary: 'Comédia romântica estrelada ao lado de Anne Hathaway, na qual Tristan interpreta o vocalista da banda August Moon.',
+                note: '“Subir num palco de festival diante de milhares de figurantes como vocalista da August Moon parecia um show real.”'
+            },
+            {
+                id: 'rwrb',
+                year: '2023',
+                title: 'Red, White & Royal Blue',
+                role: 'Príncipe Henry',
+                credits: 'dir. Matthew López (Prime Video)',
+                format: 'Cinema',
+                meta: 'Cinema · 2023',
+                summary: 'Adaptação do romance best-seller sobre a relação entre o Príncipe Henry da Grã-Bretanha e o filho da presidente dos Estados Unidos.',
+                note: '“O Henry carrega o peso do dever em cada postura — e a leveza só aparece quando ninguém está a olhar.”'
+            },
+            {
+                id: 'bottoms',
+                year: '2023',
+                title: 'Bottoms',
+                role: 'Jeff',
+                credits: 'dir. Emma Seligman (Orion Pictures)',
+                format: 'Cinema',
+                meta: 'Cinema · 2023',
+                summary: 'Comédia satírica aclamada no festival SXSW, onde Tristan interpreta o quarterback Jeff.',
+                note: '“Poucas vezes me diverti tanto no set quanto levando o absurdo do Jeff completamente a sério.”'
+            },
+            {
+                id: 'purplehearts',
+                year: '2022',
+                title: 'Purple Hearts',
+                role: 'Luke Morrow',
+                credits: 'dir. Elizabeth Allen Rosenbaum (Netflix)',
+                format: 'Cinema',
+                meta: 'Cinema · 2022',
+                summary: 'Drama romântico de alcance global no qual interpreta o fuzileiro naval Luke Morrow.',
+                note: '“Um personagem construído mais pelo que guarda do que pelo que diz.”'
+            },
+            {
+                id: 'cinderella',
+                year: '2021',
+                title: 'Cinderella',
+                role: 'Príncipe Robert',
+                credits: 'dir. Kay Cannon (Prime Video)',
+                format: 'Cinema',
+                meta: 'Cinema · 2021',
+                summary: 'Musical contemporâneo estrelado ao lado de Camila Cabello, com números vocais interpretados ao vivo.',
+                note: '“Desconstruir o príncipe tradicional com humor e música tornou o processo muito livre.”'
+            },
+            {
+                id: 'craftlegacy',
+                year: '2020',
+                title: 'The Craft: Legacy',
+                role: 'Timmy Andrews',
+                credits: 'dir. Zoe Lister-Jones (Columbia Pictures)',
+                format: 'Cinema',
+                meta: 'Cinema · 2020',
+                summary: 'Continuação do clássico cult de 1996, explorando vulnerabilidade e transformação sobrenatural.',
+                note: '“O arco do Timmy muda completamente de registro na metade do filme — um ótimo exercício de contraste.”'
+            },
+            {
+                id: 'share',
+                year: '2019',
+                title: 'Share',
+                role: 'A.J.',
+                credits: 'dir. Pippa Bianco (HBO Films)',
+                format: 'Cinema',
+                meta: 'Cinema · Sundance · 2019',
+                summary: 'Drama selecionado para o Festival de Sundance sobre repercussões digitais entre adolescentes.',
+                note: '“Um filme silencioso e necessário, conduzido com enorme delicadeza pela Pippa Bianco.”'
+            },
+            {
+                id: 'changeover',
+                year: '2017',
+                title: 'The Changeover',
+                role: 'Sorensen Carlisle',
+                credits: 'dir. Miranda Harcourt & Stuart McKenzie',
+                format: 'Cinema',
+                meta: 'Cinema · Nova Zelândia · 2017',
+                summary: 'Fantasia sobrenatural filmada em Christchurch, Nova Zelândia, ao lado de Timothy Spall e Lucy Lawless.',
+                note: '“Meses filmando na Nova Zelândia construindo um personagem enigmático e quase etéreo.”'
+            },
+            {
+                id: 'handsomedevil',
+                year: '2016',
+                title: 'Handsome Devil',
+                role: 'Conor Masters',
+                credits: 'dir. John Butler',
+                format: 'Cinema',
+                meta: 'Cinema · TIFF · 2016',
+                summary: 'Drama irlandês exibido no Festival de Toronto sobre amizade e identidade num internato obcecado por rúgbi.',
+                note: '“Conor foi o primeiro personagem em que senti o público realmente conectar com o silêncio dele.”'
+            },
+            {
+                id: 'highstrung',
+                year: '2016',
+                title: 'High Strung',
+                role: 'Johnnie Blackwell',
+                credits: 'dir. Michael Damian',
+                format: 'Cinema',
+                meta: 'Cinema · 2016',
+                summary: 'Drama musical e de dança filmado em Bucareste e Nova Iorque, interpretando um violinista britânico.',
+                note: '“Meses praticando a postura do violino para que cada movimento parecesse instintivo.”'
+            },
+            {
+                id: 'beatbeneath',
+                year: '2014',
+                title: 'The Beat Beneath My Feet',
+                role: 'Tom Heath',
+                credits: 'dir. John Williams',
+                format: 'Cinema',
+                meta: 'Cinema · Estreia · 2014',
+                summary: 'Estreia cinematográfica como um jovem guitarrista londrino ao lado de Luke Perry.',
+                note: '“Onde tudo começou — com uma guitarra emprestada, Londres ao fundo e o privilégio de aprender com o Luke Perry.”'
+            },
+
+            // Televisão (4)
+            {
+                id: 'thelady',
+                year: '2026',
+                title: 'The Lady',
+                role: 'Tommy',
+                credits: 'ITV / BritBox',
+                format: 'Televisão',
+                meta: 'Televisão · 2026',
+                summary: 'Drama britânico ambientado nos bastidores da alta sociedade londrina.',
+                note: '“Uma história sobre bastidores, lealdade e o preço da proximidade com o poder.”'
+            },
+            {
+                id: 'marygeorge',
+                year: '2024',
+                title: 'Mary & George',
+                role: 'George Villiers',
+                credits: 'dir. Oliver Hermanus (Sky Atlantic / Starz)',
+                format: 'Televisão',
+                meta: 'Televisão · Minissérie · 2024',
+                summary: 'Minissérie histórica em 7 episódios estrelada ao lado de Julianne Moore na corte do rei Jaime I.',
+                note: '“Trabalhar diariamente com Julianne Moore exigiu mergulhar sem rede na ambição e na fragilidade do George.”'
+            },
+            {
+                id: 'chambers',
+                year: '2019',
+                title: 'Chambers',
+                role: 'Elliott Lefevre',
+                credits: 'Netflix (10 episódios)',
+                format: 'Televisão',
+                meta: 'Televisão · 2019',
+                summary: 'Série de suspense psicológico estrelada por Uma Thurman e Tony Goldwyn.',
+                note: '“Meu primeiro trabalho longo nos Estados Unidos, aprendendo o ritmo frenético das séries.”'
+            },
+            {
+                id: 'legends',
+                year: '2015',
+                title: 'Legends',
+                role: 'Angelo',
+                credits: 'TNT',
+                format: 'Televisão',
+                meta: 'Televisão · Estreia · 2015',
+                summary: 'Primeira aparição televisiva internacional na série de espionagem estrelada por Sean Bean.',
+                note: '“Minha primeira experiência num set televisivo de grande escala.”'
+            }
+        ];
+
+        // Render Upcoming Projects (#projetos)
+        function renderUpcomingProjects() {
+            const container = document.getElementById('upcoming-list');
+            container.innerHTML = upcomingProjects.map(project => `
+                <div onclick="openModal('${project.id}')" class="py-5 sm:py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-editorial-white/[0.03] px-2 -mx-2 rounded-lg transition-colors cursor-pointer group">
+                    <div class="flex items-baseline gap-4">
+                        <span class="text-xs text-editorial-slate w-6 shrink-0">${project.number}</span>
+                        <div>
+                            <h3 class="font-serif text-xl sm:text-2xl font-normal tracking-wide text-editorial-white group-hover:underline underline-offset-4 decoration-editorial-white/40">
+                                ${project.title}
+                            </h3>
+                            <p class="text-xs sm:text-sm text-editorial-slate font-light mt-1">
+                                ${project.credits}
+                            </p>
+                        </div>
+                    </div>
+                    <span class="text-xs tracking-[0.14em] uppercase text-editorial-slate group-hover:text-editorial-white pl-10 sm:pl-0 shrink-0">
+                        Dossiê →
+                    </span>
+                </div>
+            `).join('');
+        }
+
+        // Render Filmography & Television Table (#filmografia)
+        function renderFilmography(filter = 'all') {
+            const sorted = [...filmographyWorks].sort((a, b) => Number(b.year) - Number(a.year));
+            const filtered = filter === 'all' ? sorted : sorted.filter(w => w.format === filter);
+            const tbody = document.getElementById('filmography-body');
+
+            tbody.innerHTML = filtered.map(work => `
+                <tr onclick="openModal('${work.id}')" class="hover:bg-editorial-white/[0.03] transition-colors cursor-pointer group">
+                    <td class="py-4 pr-4 text-editorial-slate text-xs">${work.year}</td>
+                    <td class="py-4 px-4 font-serif text-lg sm:text-xl text-editorial-white group-hover:underline underline-offset-4 decoration-editorial-white/40">
+                        ${work.title}
+                    </td>
+                    <td class="py-4 px-4 text-editorial-white/85 font-light">${work.role}</td>
+                    <td class="py-4 px-4 text-editorial-slate text-xs hidden sm:table-cell">${work.credits}</td>
+                    <td class="py-4 pl-4 text-right text-xs text-editorial-slate">${work.format}</td>
+                </tr>
+            `).join('');
+        }
+
+        function filterFilmography(filter) {
+            document.querySelectorAll('.film-tab').forEach(btn => {
+                const isSelected = btn.getAttribute('data-filter') === filter;
+                btn.className = isSelected
+                    ? 'film-tab px-3.5 py-1.5 rounded-lg text-xs tracking-[0.12em] uppercase bg-editorial-white text-navy-900 font-medium transition-colors cursor-pointer'
+                    : 'film-tab px-3.5 py-1.5 rounded-lg text-xs tracking-[0.12em] uppercase border editorial-border text-editorial-slate hover:text-editorial-white transition-colors cursor-pointer';
+            });
+            renderFilmography(filter);
+        }
+
+        // Wikipedia Theme Toggle
+        function setWikiTheme(theme) {
+            const card = document.getElementById('wiki-card');
+            const btnNavy = document.getElementById('btn-wiki-navy');
+            const btnPaper = document.getElementById('btn-wiki-paper');
+
+            if (theme === 'paper') {
+                card.classList.remove('wiki-navy');
+                card.classList.add('wiki-paper');
+                btnPaper.className = 'px-3.5 py-1.5 rounded-md text-xs tracking-[0.11em] uppercase bg-editorial-white text-navy-900 font-medium transition-colors cursor-pointer';
+                btnNavy.className = 'px-3.5 py-1.5 rounded-md text-xs tracking-[0.11em] uppercase text-editorial-slate hover:text-editorial-white transition-colors cursor-pointer';
+            } else {
+                card.classList.remove('wiki-paper');
+                card.classList.add('wiki-navy');
+                btnNavy.className = 'px-3.5 py-1.5 rounded-md text-xs tracking-[0.11em] uppercase bg-editorial-white text-navy-900 font-medium transition-colors cursor-pointer';
+                btnPaper.className = 'px-3.5 py-1.5 rounded-md text-xs tracking-[0.11em] uppercase text-editorial-slate hover:text-editorial-white transition-colors cursor-pointer';
+            }
+        }
+
+        // Modal Logic
+        function openModal(id) {
+            const item = upcomingProjects.find(p => p.id === id) || filmographyWorks.find(w => w.id === id);
+            if (!item) return;
+
+            document.getElementById('modal-meta').textContent = item.meta;
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-credits').textContent = item.role
+                ? `Papel: ${item.role} · ${item.credits}`
+                : item.credits;
+            document.getElementById('modal-summary').textContent = item.summary;
+            document.getElementById('modal-note').textContent = item.note;
+
+            const modal = document.getElementById('project-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('project-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Mobile Menu Toggle & Auto-close
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Close Modal on Backdrop Click or Escape Key
+        document.getElementById('project-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'project-modal') closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // Initialize Page
+        document.addEventListener('DOMContentLoaded', () => {
+            renderUpcomingProjects();
+            renderFilmography('all');
+        });
+    </script>
 </body>
 </html>
