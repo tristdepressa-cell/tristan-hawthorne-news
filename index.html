@@ -4,373 +4,224 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tristan Hawthorne News</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg: #fafafa;
-      --surface: #ffffff;
-      --text-main: #18181b;
-      --text-muted: #52525b;
-      --border: #e4e4e7;
-      --accent: #0f172a;
-    }
-
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
       font-style: normal !important;
     }
 
     body {
-      background-color: var(--bg);
-      color: var(--text-main);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-weight: 300;
-      line-height: 1.75;
-      -webkit-font-smoothing: antialiased;
+      margin: 0;
+      padding: 20px;
+      background-color: #f4f4f6;
+      color: #1c1c1e;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
     }
 
-    .container {
-      max-width: 760px;
+    .wrapper {
+      max-width: 720px;
       margin: 0 auto;
-      padding: 48px 24px 80px;
+      background-color: #ffffff;
+      border: 1px solid #dcdce0;
+      padding: 28px 24px;
     }
 
     header {
       text-align: center;
-      padding-bottom: 40px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 48px;
+      border-bottom: 2px solid #1c1c1e;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
     }
 
-    .kicker {
-      font-size: 11px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 12px;
-      font-weight: 500;
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: 1px;
     }
 
-    h1 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 40px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      color: var(--accent);
-      line-height: 1.15;
+    header p {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: #555555;
     }
 
     nav {
-      display: flex;
-      justify-content: center;
-      gap: 24px;
-      margin-top: 24px;
-      flex-wrap: wrap;
+      text-align: center;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e5e5ea;
     }
 
     nav a {
+      color: #1c1c1e;
       text-decoration: none;
-      color: var(--text-muted);
-      font-size: 13px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      transition: color 0.2s ease;
+      margin: 0 10px;
+      font-size: 14px;
+      font-weight: bold;
     }
 
     nav a:hover {
-      color: var(--accent);
+      text-decoration: underline;
     }
 
     section {
-      margin-bottom: 64px;
-    }
-
-    h2 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 28px;
-      font-weight: 600;
-      color: var(--accent);
-      margin-bottom: 20px;
-      letter-spacing: 0.02em;
-    }
-
-    h3 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 22px;
-      font-weight: 600;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-
-    p {
-      margin-bottom: 16px;
-      font-size: 15.5px;
-      color: var(--text-main);
-    }
-
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 20px 24px;
-      margin: 24px 0 32px;
-    }
-
-    .meta-item span {
-      display: block;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    .meta-item strong {
-      font-weight: 500;
-      font-size: 14.5px;
-      color: var(--accent);
-    }
-
-    .feature-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 28px;
       margin-bottom: 32px;
     }
 
-    .tag {
-      display: inline-block;
-      font-size: 10.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      margin-bottom: 14px;
+    h2 {
+      font-size: 20px;
+      margin: 0 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #dcdce0;
     }
 
-    figure {
-      margin: 20px 0 0;
+    h3 {
+      font-size: 17px;
+      margin: 18px 0 8px;
     }
 
-    figure img {
-      width: 100%;
-      height: auto;
+    p {
+      margin: 0 0 12px;
+      font-size: 15px;
+    }
+
+    img {
       display: block;
-      border: 1px solid var(--border);
+      max-width: 100%;
+      height: auto;
+      margin: 12px 0;
+      border: 1px solid #dcdce0;
     }
 
-    figcaption {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      margin-top: 10px;
-      line-height: 1.5;
-    }
-
-    .two-col-media {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      align-items: start;
-      margin-top: 20px;
-    }
-
-    .engagement-gallery {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-top: 24px;
-    }
-
-    .engagement-gallery figure {
-      margin: 0;
-    }
-
-    .project-list {
-      border-top: 1px solid var(--border);
-    }
-
-    .project-item {
-      padding: 20px 0;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .project-title {
-      font-weight: 500;
-      font-size: 16px;
-      color: var(--accent);
-    }
-
-    .project-status {
+    .caption {
       font-size: 12px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-muted);
+      color: #555555;
+      margin-top: -6px;
+      margin-bottom: 16px;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin: 8px 0 16px;
+    }
+
+    li {
+      margin-bottom: 8px;
+      font-size: 15px;
     }
 
     footer {
       text-align: center;
-      padding-top: 32px;
-      border-top: 1px solid var(--border);
       font-size: 12px;
-      color: var(--text-muted);
-      letter-spacing: 0.06em;
-    }
-
-    @media (max-width: 640px) {
-      h1 {
-        font-size: 32px;
-      }
-      .two-col-media,
-      .engagement-gallery {
-        grid-template-columns: 1fr;
-      }
-      .feature-card {
-        padding: 20px;
-      }
+      color: #666666;
+      border-top: 1px solid #dcdce0;
+      padding-top: 16px;
+      margin-top: 24px;
     }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="wrapper">
     <header>
-      <div class="kicker">Arquivo Oficial e Atualizações</div>
-      <h1>TRISTAN HAWTHORNE NEWS</h1>
-      <nav>
-        <a href="#biografia">Biografia</a>
-        <a href="#noticias">Notícias</a>
-        <a href="#projetos">Projetos</a>
-      </nav>
+      <h1>Tristan Hawthorne News</h1>
+      <p>Atualizações, biografia e projetos de Tristan Edward Hawthorne</p>
     </header>
+
+    <nav>
+      <a href="#biografia">Biografia</a>
+      <a href="#elenco">Novo Filme</a>
+      <a href="#noivado">Valerie e Noivado</a>
+      <a href="#projetos">Projetos</a>
+    </nav>
 
     <section id="biografia">
       <h2>Biografia</h2>
       <p>
-        Tristan Edward Hawthorne (nascido em 9 de março de 1991) é um ator reconhecido por suas atuações marcantes em produções dramáticas, romances contemporâneos e obras de época. Durante parte de sua infância, viveu em Paris ao lado dos avós, período que moldou sua sensibilidade artística e sua ligação com a cultura europeia.
+        Tristan Edward Hawthorne (nascido em 09.03.1991) é ator e passou parte de sua infância morando com os avós em Paris.
       </p>
       <p>
-        Na vida pessoal, Tristan é pai de Charles Xavier Clemont Hawthorne, fruto de seu casamento com sua falecida esposa, Victoria Clemont Beauffort, cuja memória permanece profundamente respeitada por ele e por sua família.
+        Ele é pai de Charles Xavier Clemont Hawthorne, do seu casamento com a falecida Victoria Clemont Beauffort.
       </p>
       <p>
-        Atualmente, o ator vive uma nova fase ao lado da modelo croata Valerie Milinković-Madec, com quem ficou noivo em Lenno, às margens do Lago de Como, na Itália. Nos bastidores, crescem os rumores de que Tristan planeja se mudar em breve para a Croácia acompanhado da noiva e do filho.
+        Recentemente, Tristan ficou noivo da modelo croata Valerie Milinković-Madec em Lenno, no Lago de Como, e há boatos de que ele pretende se mudar para a Croácia com a noiva e o filho.
       </p>
-
-      <div class="meta-grid">
-        <div class="meta-item">
-          <span>Nome Completo</span>
-          <strong>Tristan Edward Hawthorne</strong>
-        </div>
-        <div class="meta-item">
-          <span>Nascimento</span>
-          <strong>09 de março de 1991</strong>
-        </div>
-        <div class="meta-item">
-          <span>Filho</span>
-          <strong>Charles Xavier Clemont Hawthorne</strong>
-        </div>
-        <div class="meta-item">
-          <span>Noiva</span>
-          <strong>Valerie Milinković-Madec</strong>
-        </div>
-      </div>
     </section>
 
-    <section id="noticias">
-      <h2>Destaques e Atualizações</h2>
+    <section id="elenco">
+      <h2>Entrada no Elenco do Novo Filme</h2>
+      <p>
+        Tristan Hawthorne foi anunciado no elenco de um novo filme, marcando mais um passo importante em sua carreira nas telas.
+      </p>
+      <img src="elenco.jpg" alt="Notícia da entrada de Tristan Hawthorne no elenco do novo filme">
+      <p class="caption">Imagem anexada à notícia de entrada no elenco.</p>
+    </section>
 
-      <article class="feature-card">
-        <span class="tag">Cinema e Elenco</span>
-        <h3>Tristan Hawthorne entra para o elenco de novo longa-metragem</h3>
-        <p>
-          Foi confirmada oficialmente a entrada de Tristan Edward Hawthorne no elenco de seu mais novo projeto cinematográfico. A produção, ambientada em atmosfera clássica e de época, reforça a versatilidade do ator em papéis intensos e sofisticados.
-        </p>
-        <figure>
-          <img src="elenco.jpg" alt="Tristan Hawthorne News - Anúncio de entrada no elenco">
-          <figcaption>Divulgação oficial do anúncio de elenco pelo portal Tristan Hawthorne News.</figcaption>
-        </figure>
-      </article>
+    <section id="noivado">
+      <h2>A Noiva Valerie e o Noivado em Lenno</h2>
+      <h3>Valerie Milinković-Madec</h3>
+      <p>
+        A noiva de Tristan é a modelo croata Valerie Milinković-Madec. Com os rumores de mudança para a Croácia ao lado dela e de Charles, o casal tem chamado atenção.
+      </p>
+      <img src="valerie.jpg" alt="Retrato de Valerie Milinković-Madec">
+      <p class="caption">Valerie Milinković-Madec.</p>
 
-      <article class="feature-card">
-        <span class="tag">Vida Pessoal</span>
-        <h3>Valerie Milinković-Madec: a modelo croata que conquistou o ator</h3>
-        <div class="two-col-media">
-          <div>
-            <p>
-              Natural da Croácia, a modelo Valerie Milinković-Madec tem estado no centro das atenções desde o início de seu relacionamento com Tristan Hawthorne. Discreta e elegante, Valerie acompanha o ator em momentos reservados longe dos holofotes.
-            </p>
-            <p>
-              Fontes próximas ao casal apontam que a conexão com o país natal da modelo é um dos principais motivos pelos quais Tristan e Valerie avaliam estabelecer residência na Croácia junto com o pequeno Charles.
-            </p>
-          </div>
-          <figure style="margin-top: 0;">
-            <img src="valerie.jpg" alt="Valerie Milinković-Madec">
-            <figcaption>Valerie Milinković-Madec.</figcaption>
-          </figure>
-        </div>
-      </article>
+      <h3>Noivado no Lago de Como</h3>
+      <p>
+        O noivado aconteceu em Lenno, às margens do Lago de Como, na Itália.
+      </p>
+      <img src="noivado1.jpg" alt="Pedido de noivado em Lenno, no Lago de Como">
+      <p class="caption">O pedido em Lenno, no Lago de Como.</p>
 
-      <article class="feature-card">
-        <span class="tag">Noivado</span>
-        <h3>O pedido em Lenno, às margens do Lago de Como</h3>
-        <p>
-          Em um cenário histórico e reservado em Lenno, no Lago de Como, Tristan Hawthorne pediu Valerie Milinković-Madec em casamento. Cercados pelos jardins clássicos e pela vista das montanhas italianas, os dois celebraram o noivado em uma tarde intimista.
-        </p>
-        <div class="engagement-gallery">
-          <figure>
-            <img src="noivado1.jpg" alt="Pedido de casamento de Tristan Hawthorne e Valerie em Lenno">
-            <figcaption>O momento do pedido no terraço com vista para o Lago de Como, em Lenno.</figcaption>
-          </figure>
-          <figure>
-            <img src="noivado2.jpg" alt="Tristan Hawthorne e Valerie caminhando após o pedido">
-            <figcaption>Tristan e Valerie caminham pelos jardins logo após o noivado.</figcaption>
-          </figure>
-        </div>
-      </article>
+      <img src="noivado2.jpg" alt="Tristan e Valerie caminhando juntos após o noivado em Lenno">
+      <p class="caption">Tristan e Valerie após o noivado em Lenno.</p>
     </section>
 
     <section id="projetos">
-      <h2>Próximos Projetos</h2>
-      <div class="project-list">
-        <div class="project-item">
-          <span class="project-title">The Return of Stanley Atwell</span>
-          <span class="project-status">Confirmado</span>
-        </div>
-        <div class="project-item">
-          <span class="project-title">Untitled Hoyt Richards Biopic</span>
-          <span class="project-status">Em Desenvolvimento</span>
-        </div>
-        <div class="project-item">
-          <span class="project-title">A Matter of Time</span>
-          <span class="project-status">Anunciado</span>
-        </div>
-        <div class="project-item">
-          <span class="project-title">Red, White &amp; Royal Wedding</span>
-          <span class="project-status">Em Produção</span>
-        </div>
-        <div class="project-item">
-          <span class="project-title">Wings of Freedom</span>
-          <span class="project-status">Anunciado</span>
-        </div>
-        <div class="project-item">
-          <span class="project-title">Hollow</span>
-          <span class="project-status">Anunciado</span>
-        </div>
-      </div>
+      <h2>Projetos</h2>
+
+      <h3>Filmes</h3>
+      <ul>
+        <li>The Beat Beneath My Feet (2014)</li>
+        <li>High Strung (2016)</li>
+        <li>Handsome Devil (2016)</li>
+        <li>The Changeover (2017)</li>
+        <li>Share (2019)</li>
+        <li>After Louise (2019)</li>
+        <li>The Craft: Legacy (2020)</li>
+        <li>Cinderella (2021)</li>
+        <li>Purple Hearts (2022)</li>
+        <li>Bottoms (2023)</li>
+        <li>Red, White &amp; Royal Blue (2023)</li>
+        <li>Taxon (2024)</li>
+        <li>The Idea of You (2024)</li>
+        <li>100 Nights of Hero (2025)</li>
+        <li>The Sheep Detectives / Three Bags Full: A Sheep Detective Movie (2026)</li>
+        <li>Masters of the Universe (2026)</li>
+        <li>The Mosquito Bowl (2026)</li>
+      </ul>
+
+      <h3>Televisão</h3>
+      <ul>
+        <li>Legends (2015)</li>
+        <li>The Watcher in the Woods (2017)</li>
+        <li>Chambers (2019)</li>
+        <li>Mary &amp; George (2024)</li>
+      </ul>
+
+      <h3>Próximos Projetos e Anunciados</h3>
+      <ul>
+        <li>The Return of Stanley Atwell</li>
+        <li>Untitled Hoyt Richards Biopic</li>
+        <li>A Matter of Time</li>
+        <li>Red, White &amp; Royal Wedding</li>
+        <li>Wings of Freedom</li>
+        <li>Hollow</li>
+      </ul>
     </section>
 
     <footer>
-      TRISTAN HAWTHORNE NEWS — TODOS OS DIREITOS RESERVADOS
+      Tristan Hawthorne News — Todos os direitos reservados.
     </footer>
   </div>
 </body>
