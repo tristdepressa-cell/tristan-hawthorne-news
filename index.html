@@ -1,196 +1,204 @@
 <!DOCTYPE html>
 <html lang="pt-BR" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TRISTAN HAWTHORNE News — Arquivo Oficial, Notícias & Biografia</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-primary: #091626;
-      --bg-secondary: #0D1E33;
-      --bg-elevated: #112640;
-      --text-primary: #F8FAFC;
-      --text-secondary: #CBD5E1;
-      --text-muted: #94A3B8;
-      --border-subtle: rgba(248, 250, 252, 0.14);
-      --border-strong: rgba(248, 250, 252, 0.32);
-      --btn-bg: #F8FAFC;
-      --btn-text: #091626;
-      --btn-hover: #E2E8F0;
-      --badge-bg: rgba(248, 250, 252, 0.08);
-    }
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRISTAN HAWTHORNE News — Arquivo Oficial, Notícias & Biografia</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#091626;--bg2:#0D1E33;--bg3:#112640;--txt:#F8FAFC;--txt2:#CBD5E1;--mut:#94A3B8;--bdr:rgba(248,250,252,.14);--bdr2:rgba(248,250,252,.32);--btn:#F8FAFC;--btxt:#091626}
+body.light{--bg:#F8FAFC;--bg2:#F1F5F9;--bg3:#FFF;--txt:#091626;--txt2:#1E293B;--mut:#475569;--bdr:rgba(9,22,38,.14);--bdr2:rgba(9,22,38,.35);--btn:#091626;--btxt:#F8FAFC}
+*{box-sizing:border-box;margin:0;padding:0;font-style:normal!important}
+body{background:var(--bg);color:var(--txt);font-family:'Inter',sans-serif;line-height:1.7;transition:.2s}
+h1,h2,h3,h4,.serif{font-family:'Cormorant Garamond',serif;font-weight:500;letter-spacing:.02em}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--bdr)}
+.nav{max-width:1100px;margin:auto;padding:1rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+.brand{display:flex;align-items:center;gap:.75rem;font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;line-height:1.2}
+.links{display:flex;gap:1.25rem}.links a,.btn-sm{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--txt2)}
+.btn-sm{background:transparent;border:1px solid var(--bdr);color:var(--txt);padding:.45rem .7rem;border-radius:4px;cursor:pointer}
+.drawer{display:none;border-top:1px solid var(--bdr);background:var(--bg2);padding:1rem 1.25rem;flex-direction:column;gap:.85rem}
+.drawer.open{display:flex}@media(max-width:800px){.links{display:none}}@media(min-width:801px){#mBtn{display:none}}
+.hero{max-width:900px;margin:auto;padding:4rem 1.25rem 2.5rem;text-align:center}
+.hero h1{font-size:clamp(2.3rem,6vw,4rem);line-height:1.12;letter-spacing:.14em;text-transform:uppercase;margin:.75rem 0 .35rem}
+.sub{font-family:'Cormorant Garamond',serif;font-size:clamp(1.4rem,3vw,2rem);margin-bottom:1rem}
+.tag{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
+.div{display:flex;align-items:center;gap:1rem;margin:2.5rem auto;max-width:650px;color:var(--mut);font-size:.75rem}
+.div::before,.div::after{content:"";flex:1;height:1px;background:var(--bdr)}
+section{max-width:1020px;margin:auto;padding:2.75rem 1.25rem}
+.sh{text-align:center;margin-bottom:2.25rem}
+.kick{display:block;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-bottom:.6rem}
+.stitle{font-size:clamp(1.8rem,4vw,2.65rem);text-transform:uppercase;letter-spacing:.08em}
+.feat{max-width:760px;margin:auto;text-align:center;padding:2.5rem 1.5rem;background:var(--bg2);border:1px solid var(--bdr);border-radius:6px}
+.feat h2{font-size:clamp(1.75rem,4vw,2.6rem);letter-spacing:.06em;text-transform:uppercase;margin-bottom:.85rem}
+.cred{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:1.5rem}
+.fbody{font-size:.98rem;color:var(--txt2);max-width:620px;margin:0 auto 2rem;line-height:1.8}
+.btn-p{background:var(--btn);color:var(--btxt);font-size:.74rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:.9rem 2rem;border-radius:4px;border:none;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:1.25rem}
+.card{background:var(--bg2);border:1px solid var(--bdr);border-radius:6px;padding:1.5rem;display:flex;flex-direction:column;justify-content:space-between}
+.meta{display:flex;justify-content:space-between;font-size:.66rem;letter-spacing:.15em;text-transform:uppercase;color:var(--mut);margin-bottom:.75rem}
+.card h3{font-size:1.4rem;margin-bottom:.35rem}.role{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:.8rem}
+.desc{font-size:.88rem;color:var(--txt2);margin-bottom:1.25rem}
+.btn-s{align-self:flex-start;background:transparent;color:var(--txt);border:1px solid var(--bdr2);padding:.5rem .95rem;border-radius:4px;font-size:.66rem;letter-spacing:.15em;text-transform:uppercase;cursor:pointer}
+.fbar{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:1.75rem}
+.fbtn{background:transparent;border:1px solid var(--bdr);color:var(--txt2);padding:.45rem .9rem;border-radius:4px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.fbtn.act{background:var(--btn);color:var(--btxt);border-color:var(--btn)}
+.twrap{border:1px solid var(--bdr);border-radius:6px;overflow-x:auto;background:var(--bg2)}
+table{width:100%;border-collapse:collapse;text-align:left}
+th{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);padding:.9rem 1rem;border-bottom:1px solid var(--bdr);background:var(--bg3)}
+td{padding:.9rem 1rem;border-bottom:1px solid var(--bdr);font-size:.9rem;color:var(--txt2)}
+.bio{display:grid;grid-template-columns:1fr 300px;gap:2rem;align-items:start}
+@media(max-width:820px){.bio{grid-template-columns:1fr}.info{order:-1}}
+.bart h3{font-size:1.45rem;text-transform:uppercase;letter-spacing:.06em;margin:1.75rem 0 .75rem;padding-bottom:.4rem;border-bottom:1px solid var(--bdr)}
+.bart h3:first-child{margin-top:0}.bart p{font-size:.95rem;color:var(--txt2);margin-bottom:1rem;line-height:1.8}
+.info{background:var(--bg2);border:1px solid var(--bdr);border-radius:6px;padding:1.35rem}
+.irow{padding:.6rem 0;border-bottom:1px solid var(--bdr);font-size:.84rem}.irow:last-child{border:none}
+.ilbl{display:block;font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--mut);margin-bottom:.15rem}
+.modal{position:fixed;inset:0;background:rgba(4,10,18,.84);display:none;align-items:center;justify-content:center;padding:1rem;z-index:60}
+.modal.open{display:flex}.mcard{background:var(--bg2);border:1px solid var(--bdr2);border-radius:6px;max-width:580px;width:100%;padding:1.75rem;max-height:85vh;overflow-y:auto}
+.mtop{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:1rem;padding-bottom:.85rem;border-bottom:1px solid var(--bdr)}
+.mbody p{font-size:.94rem;color:var(--txt2);margin-bottom:.9rem}.mspecs{background:var(--bg);border:1px solid var(--bdr);padding:.9rem;border-radius:4px;font-size:.82rem;color:var(--txt2)}
+footer{border-top:1px solid var(--bdr);margin-top:2.5rem;padding:2.25rem 1rem;text-align:center;color:var(--mut);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a href="#topo" class="brand">
+      <svg width="28" height="28" viewBox="0 0 64 64" fill="none"><path d="M32 6L33.6 10.4L38 12L33.6 13.6L32 18L30.4 13.6L26 12L30.4 10.4L32 6Z" fill="currentColor"/><path d="M22 18C14 23 11 33 14 43C16 49 21 53 27 55M42 18C50 23 53 33 50 43C48 49 43 53 37 55" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M32 21L26 37L29 44H35L38 37L32 21Z" fill="currentColor"/></svg>
+      <span>TRISTAN HAWTHORNE<br>NEWS</span>
+    </a>
+    <nav class="links"><a href="#destaque">Anúncio</a><a href="#proximos">Próximos Projetos</a><a href="#filmografia">Filmografia</a><a href="#biografia">Biografia</a></nav>
+    <div style="display:flex;gap:.5rem">
+      <button class="btn-sm" id="tBtn">Modo Claro</button>
+      <button class="btn-sm" id="mBtn">Menu</button>
+    </div>
+  </div>
+  <div class="drawer" id="drawer">
+    <a href="#destaque" onclick="toggleM()">Anúncio Oficial</a><a href="#proximos" onclick="toggleM()">Próximos Projetos</a><a href="#filmografia" onclick="toggleM()">Filmografia</a><a href="#biografia" onclick="toggleM()">Biografia</a>
+  </div>
+</header>
 
-    body.light-theme {
-      --bg-primary: #F8FAFC;
-      --bg-secondary: #F1F5F9;
-      --bg-elevated: #FFFFFF;
-      --text-primary: #091626;
-      --text-secondary: #1E293B;
-      --text-muted: #475569;
-      --border-subtle: rgba(9, 22, 38, 0.14);
-      --border-strong: rgba(9, 22, 38, 0.35);
-      --btn-bg: #091626;
-      --btn-text: #F8FAFC;
-      --btn-hover: #132944;
-      --badge-bg: rgba(9, 22, 38, 0.06);
-    }
+<main id="topo">
+  <div class="hero">
+    <svg width="62" height="62" viewBox="0 0 64 64" fill="none"><path d="M32 6L33.6 10.4L38 12L33.6 13.6L32 18L30.4 13.6L26 12L30.4 10.4L32 6Z" fill="currentColor"/><path d="M22 18C14 23 11 33 14 43C16 49 21 53 27 55M42 18C50 23 53 33 50 43C48 49 43 53 37 55" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M32 21L26 37L29 44H35L38 37L32 21Z" fill="currentColor"/></svg>
+    <h1>TRISTAN HAWTHORNE</h1>
+    <div class="sub">News</div>
+    <p class="tag">ARQUIVO OFICIAL, NOTÍCIAS & BIOGRAFIA</p>
+    <div class="div"><span>✦</span></div>
+  </div>
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-style: normal !important;
-    }
+  <section id="destaque">
+    <div class="feat">
+      <span class="kick">ANÚNCIO OFICIAL · NOVO PAPEL</span>
+      <h2>THE RETURN OF STANLEY ATWELL</h2>
+      <p class="cred">DIR. BRIAN WELSH · W/ STEVEN SODERBERGH, ELLA PURNELL & DAMIAN LEWIS</p>
+      <p class="fbody">É oficial: <strong>Tristan Edward Hawthorne</strong> integra o elenco do novo longa-metragem dirigido por <strong>Brian Welsh</strong>, ao lado de <strong>Steven Soderbergh</strong>, <strong>Ella Purnell</strong> e <strong>Damian Lewis</strong>. Em meio a aparências contidas, silêncios calculados e segredos de família numa residência britânica de época, começa um novo capítulo em frente às câmaras.</p>
+      <button class="btn-p" onclick="openD('stanley')">LER DOSSIÊ</button>
+    </div>
+  </section>
 
-    body {
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.7;
-      transition: background-color 0.25s ease, color 0.25s ease;
-      -webkit-font-smoothing: antialiased;
-    }
+  <div class="div"><span>✦</span></div>
 
-    h1, h2, h3, h4, .serif {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-style: normal !important;
-      font-weight: 500;
-      letter-spacing: 0.02em;
-    }
+  <section id="proximos">
+    <div class="sh"><span class="kick">AGENDA DE PRODUÇÕES</span><h2 class="stitle">PRÓXIMOS PROJETOS</h2></div>
+    <div class="grid">
+      <article class="card"><div><div class="meta"><span>LONGA-METRAGEM</span><span>EM PRODUÇÃO</span></div><h3>The Return of Stanley Atwell</h3><p class="role">ELENCO PRINCIPAL · DIR. BRIAN WELSH</p><p class="desc">Drama britânico de época centrado nas tensões hereditárias e segredos ocultos de uma propriedade rural.</p></div><button class="btn-s" onclick="openD('stanley')">VER DETALHES</button></article>
+      <article class="card"><div><div class="meta"><span>LONGA-METRAGEM</span><span>PÓS-PRODUÇÃO</span></div><h3>Three Bags Full: A Sheep Detective Movie</h3><p class="role">ELLIOT · DIR. KYLE BALDA</p><p class="desc">Adaptação do romance policial de Leonie Swann ao lado de Hugh Jackman e Emma Thompson.</p></div><button class="btn-s" onclick="openD('sheep')">VER DETALHES</button></article>
+      <article class="card"><div><div class="meta"><span>LONGA-METRAGEM</span><span>AGUARDANDO ESTREIA</span></div><h3>Masters of the Universe</h3><p class="role">PRÍNCIPE ADAM / HE-MAN · DIR. TRAVIS KNIGHT</p><p class="desc">Superprodução épica que acompanha o retorno do herdeiro de Eternia para defender Grayskull.</p></div><button class="btn-s" onclick="openD('masters')">VER DETALHES</button></article>
+      <article class="card"><div><div class="meta"><span>LONGA-METRAGEM</span><span>PÓS-PRODUÇÃO</span></div><h3>100 Nights of Hero</h3><p class="role">MANFRED · DIR. JULIA JACKMAN</p><p class="desc">Adaptação da novela gráfica de Isabel Greenberg ambientada num universo de intrigas palacianas.</p></div><button class="btn-s" onclick="openD('nights')">VER DETALHES</button></article>
+      <article class="card"><div><div class="meta"><span>LONGA-METRAGEM</span><span>DESENVOLVIMENTO</span></div><h3>Red, White & Royal Wedding</h3><p class="role">PRÍNCIPE HENRY · PRIME VIDEO</p><p class="desc">Sequência oficial retomando a trajetória do Príncipe Henry e Alex Claremont-Diaz.</p></div><button class="btn-s" onclick="openD('rwrw')">VER DETALHES</button></article>
+      <article class="card"><div><div class="meta"><span>ESPECIAL</span><span>FESTIVAIS</span></div><h3>The Glass Conservatory</h3><p class="role">JULIAN VANCE · PRODUÇÃO INDEPENDENTE</p><p class="desc">Drama intimista filmado em Londres sobre um restaurador de arquivos musicais da década de 1920.</p></div><button class="btn-s" onclick="openD('glass')">VER DETALHES</button></article>
+    </div>
+  </section>
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+  <div class="div"><span>✦</span></div>
 
-    /* Header & Navigation */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background-color: var(--bg-primary);
-      border-bottom: 1px solid var(--border-subtle);
-      backdrop-filter: blur(8px);
-    }
+  <section id="filmografia">
+    <div class="sh"><span class="kick">REGISTRO CRONOLÓGICO</span><h2 class="stitle">FILMOGRAFIA (2014–2026)</h2></div>
+    <div class="fbar">
+      <button class="fbtn act" data-f="all">Todos</button>
+      <button class="fbtn" data-f="Cinema">Cinema</button>
+      <button class="fbtn" data-f="Televisão">Televisão</button>
+      <button class="fbtn" data-f="Próximos">Próximos</button>
+    </div>
+    <div class="twrap"><table><thead><tr><th>Ano</th><th>Título</th><th>Papel</th><th>Formato</th></tr></thead><tbody id="fBody"></tbody></table></div>
+  </section>
 
-    .nav-container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 1rem 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
+  <div class="div"><span>✦</span></div>
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-    }
+  <section id="biografia">
+    <div class="sh"><span class="kick">PERFIL ENCICLOPÉDICO</span><h2 class="stitle">BIOGRAFIA</h2></div>
+    <div class="bio">
+      <article class="bart">
+        <h3>Início de Vida e Formação</h3>
+        <p><strong>Tristan Edward Hawthorne</strong> (nascido a 9 de março de 1991, em Londres, Inglaterra) é um ator e intérprete britânico. Criado entre Westminster e o sul de Inglaterra, desenvolveu interesse precoce pela música coral e pelo teatro clássico antes de iniciar a sua carreira no cinema independente britânico.</p>
+        <h3>Ascensão no Cinema Independente (2014–2019)</h3>
+        <p>Estreou no cinema em 2014 como protagonista de <strong>The Beat Beneath My Feet</strong>, destacado no Festival de Berlim. Seguiram-se <strong>Handsome Devil</strong> (2016), no papel de Conor Masters, <strong>High Strung</strong> (2016), <strong>The Changeover</strong> (2017) e a série <strong>Chambers</strong> (2019).</p>
+        <h3>Consolidação Internacional (2020–2026)</h3>
+        <p>Alcançou projeção global com <strong>Cinderella</strong> (2021), <strong>Purple Hearts</strong> (2022), <strong>Bottoms</strong> (2023) e <strong>Red, White & Royal Blue</strong> (2023) como o Príncipe Henry. Em 2024 protagonizou a minissérie histórica <strong>Mary & George</strong> e o drama <strong>The Idea of You</strong>, seguindo para <strong>100 Nights of Hero</strong>, <strong>Three Bags Full</strong>, <strong>Masters of the Universe</strong> e <strong>The Return of Stanley Atwell</strong>.</p>
+        <h3>Vida Pessoal</h3>
+        <p>Reside entre Londres e locações internacionais. Foi casado com <strong>Victoria Clemont Beauffort</strong> (falecida), com quem teve um filho, <strong>Charles Xavier Clemont Hawthorne</strong>.</p>
+      </article>
+      <aside class="info">
+        <div style="text-align:center;padding-bottom:.85rem;margin-bottom:.85rem;border-bottom:1px solid var(--bdr)"><h4 style="font-size:1.3rem;text-transform:uppercase">Tristan Edward Hawthorne</h4><span style="font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--mut)">Ator · Músico</span></div>
+        <div class="irow"><span class="ilbl">Nascimento</span>9 de março de 1991 · Londres, Reino Unido</div>
+        <div class="irow"><span class="ilbl">Nacionalidade</span>Britânica</div>
+        <div class="irow"><span class="ilbl">Atividade</span>2014–presente</div>
+        <div class="irow"><span class="ilbl">Cônjuge</span>Victoria Clemont Beauffort (viúvo)</div>
+        <div class="irow"><span class="ilbl">Filhos</span>Charles Xavier Clemont Hawthorne</div>
+        <div class="irow"><span class="ilbl">Obras Notáveis</span>Handsome Devil · Red, White & Royal Blue · Mary & George · The Idea of You · The Return of Stanley Atwell</div>
+      </aside>
+    </div>
+  </section>
+</main>
 
-    .brand-title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.15rem;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      line-height: 1.25;
-    }
+<footer>TRISTAN HAWTHORNE NEWS · ARQUIVO EDITORIAL & BIOGRAFIA</footer>
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-    }
+<div class="modal" id="modal">
+  <div class="mcard">
+    <div class="mtop"><div><span class="kick" id="mKick">DOSSIÊ</span><h3 id="mTit" style="font-size:1.5rem;text-transform:uppercase">Título</h3></div><button class="btn-sm" onclick="closeD()">Fechar</button></div>
+    <div class="mbody" id="mBody"></div>
+  </div>
+</div>
 
-    .nav-links a {
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-      transition: color 0.2s ease;
-    }
-
-    .nav-links a:hover {
-      color: var(--text-primary);
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-    }
-
-    .icon-btn {
-      background: transparent;
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      padding: 0.48rem 0.75rem;
-      border-radius: 4px;
-      font-size: 0.7rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
-    }
-
-    .icon-btn:hover {
-      border-color: var(--border-strong);
-      background-color: var(--badge-bg);
-    }
-
-    .mobile-menu-btn {
-      display: none;
-    }
-
-    .mobile-drawer {
-      display: none;
-      border-top: 1px solid var(--border-subtle);
-      background-color: var(--bg-secondary);
-      padding: 1.25rem 1.5rem;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .mobile-drawer.open {
-      display: flex;
-    }
-
-    .mobile-drawer a {
-      font-size: 0.78rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-    }
-
-    @media (max-width: 820px) {
-      .nav-links {
-        display: none;
-      }
-      .mobile-menu-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-      }
-    }
-
-    /* Hero Masthead */
-    .hero {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 4.5rem 1.5rem 3.5rem;
-      text-align: center;
-    }
-
-    .emblem-wrap {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 1.75rem;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.45rem, 6vw, 4
+<script>
+const d={
+  stanley:{k:"ANÚNCIO OFICIAL",t:"The Return of Stanley Atwell",p:["Tristan Edward Hawthorne integra o elenco principal do novo longa dirigido por Brian Welsh, com produção executiva de Steven Soderbergh e atuações de Ella Purnell e Damian Lewis.","Ambientado numa propriedade aristocrática britânica marcada por segredos familiares e disputas de sucessão."],s:["Direção: Brian Welsh","Produção Executiva: Steven Soderbergh","Elenco: Tristan Edward Hawthorne, Ella Purnell, Damian Lewis","Status: Em produção"]},
+  sheep:{k:"PRÓXIMO LANÇAMENTO",t:"Three Bags Full: A Sheep Detective Movie",p:["Baseado no romance de Leonie Swann, acompanha um rebanho de ovelhas que investiga a morte do seu pastor."],s:["Direção: Kyle Balda","Papel: Elliot","Elenco: Hugh Jackman, Emma Thompson, Tristan Edward Hawthorne","Status: Pós-produção"]},
+  masters:{k:"SUPERPRODUÇÃO",t:"Masters of the Universe",p:["Tristan Edward Hawthorne interpreta o Príncipe Adam / He-Man na nova adaptação dirigida por Travis Knight."],s:["Direção: Travis Knight","Papel: Príncipe Adam / He-Man","Status: Aguardando estreia"]},
+  nights:{k:"CINEMA AUTORAL",t:"100 Nights of Hero",p:["Adaptação da obra gráfica de Isabel Greenberg sobre narrativas noturnas e intrigas na corte."],s:["Direção: Julia Jackman","Papel: Manfred","Status: Pós-produção"]},
+  rwrw:{k:"SEQUÊNCIA OFICIAL",t:"Red, White & Royal Wedding",p:["Continuação oficial de Red, White & Royal Blue, retomando a história do Príncipe Henry e Alex Claremont-Diaz."],s:["Plataforma: Prime Video","Papel: Príncipe Henry","Status: Em desenvolvimento"]},
+  glass:{k:"PROJETO INDEPENDENTE",t:"The Glass Conservatory",p:["Drama intimista rodado em Londres sobre um arquivista de partituras da década de 1920."],s:["Papel: Julian Vance","Locação: Londres","Status: Festivais"]}
+};
+const f=[
+  ["2026","The Return of Stanley Atwell","Elenco principal","Próximos"],
+  ["2026","Masters of the Universe","Príncipe Adam / He-Man","Próximos"],
+  ["2026","Three Bags Full: A Sheep Detective Movie","Elliot","Próximos"],
+  ["2025","100 Nights of Hero","Manfred","Cinema"],
+  ["2024","The Idea of You","Hayes Campbell","Cinema"],
+  ["2024","Mary & George","George Villiers","Televisão"],
+  ["2023","Red, White & Royal Blue","Príncipe Henry","Cinema"],
+  ["2023","Bottoms","Jeff","Cinema"],
+  ["2022","Purple Hearts","Luke Morrow","Cinema"],
+  ["2021","Cinderella","Príncipe Robert","Cinema"],
+  ["2020","The Craft: Legacy","Timmy","Cinema"],
+  ["2019","Share","A.J.","Cinema"],
+  ["2019","Chambers","Elliott Lefevre","Televisão"],
+  ["2017","The Changeover","Sorensen Carlisle","Cinema"],
+  ["2016","Handsome Devil","Conor Masters","Cinema"],
+  ["2016","High Strung","Johnnie Blackwell","Cinema"],
+  ["2015","Legends","Angelo","Televisão"],
+  ["2014","The Beat Beneath My Feet","Tom","Cinema"]
+];
+function renderF(x="all"){document.getElementById("fBody").innerHTML=(x==="all"?f:f.filter(i=>i[3]===x)).map(i=>`<tr><td style="font-weight:600;color:var(--txt)">${i[0]}</td><td class="serif" style="font-size:1.15rem;font-weight:600;color:var(--txt)">${i[1]}</td><td>${i[2]}</td><td style="font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)">${i[3]}</td></tr>`).join("")}
+document.querySelectorAll(".fbtn").forEach(b=>b.onclick=()=>{document.querySelectorAll(".fbtn").forEach(x=>x.classList.remove("act"));b.classList.add("act");renderF(b.dataset.f)});
+renderF();
+document.getElementById("tBtn").onclick=e=>{document.body.classList.toggle("light");e.target.textContent=document.body.classList.contains("light")?"Modo Escuro":"Modo Claro"};
+function toggleM(){document.getElementById("drawer").classList.toggle("open")}
+document.getElementById("mBtn").onclick=toggleM;
+function openD(k){const x=d[k];document.getElementById("mKick").textContent=x.k;document.getElementById("mTit").textContent=x.t;document.getElementById("mBody").innerHTML=x.p.map(p=>`<p>${p}</p>`).join("")+`<div class="mspecs">${x.s.map(s=>`<div>${s}</div>`).join("")}</div>`;document.getElementById("modal").classList.add("open")}
+function closeD(){document.getElementById("modal").classList.remove("open")}
+document.getElementById("modal").onclick=e=>{if(e.target.id==="modal")closeD()};
+</script>
+</body>
+</html>
